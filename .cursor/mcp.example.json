@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "demand-index": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/index.js"],
+      "env": {
+        "WORKER_API_URL": "http://localhost:8000"
+      }
+    }
+  }
+}

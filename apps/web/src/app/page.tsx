@@ -19,8 +19,9 @@ async function getIngestionRuns() {
 }
 
 export default async function Home() {
-  const [tasks, roles, ingestionRuns] = await Promise.all([
+  const [tasks, workflows, roles, ingestionRuns] = await Promise.all([
     getEntities("task"),
+    getEntities("workflow"),
     getEntities("role"),
     getIngestionRuns(),
   ]);
@@ -43,13 +44,36 @@ export default async function Home() {
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-4 text-xl font-semibold text-zinc-900">Top tasks by market cap</h2>
+          <h2 className="mb-4 text-xl font-semibold text-zinc-900">Highest market cap opportunities</h2>
           <EntityTable entityType="task" items={tasks.items} />
+        </section>
+
+        <section className="mb-12">
+          <h2 className="mb-4 text-xl font-semibold text-zinc-900">Top workflows by market cap</h2>
+          <EntityTable entityType="workflow" items={workflows.items} />
         </section>
 
         <section className="mb-12">
           <h2 className="mb-4 text-xl font-semibold text-zinc-900">Top job roles</h2>
           <EntityTable entityType="role" items={roles.items} />
+        </section>
+
+        <section className="mb-12 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-semibold text-zinc-900">How these market caps are built</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl bg-zinc-50 p-4">
+              <p className="text-sm font-medium text-zinc-900">Source data</p>
+              <p className="mt-2 text-sm text-zinc-600">The score is derived from recent job postings and their linked task relevance.</p>
+            </div>
+            <div className="rounded-xl bg-zinc-50 p-4">
+              <p className="text-sm font-medium text-zinc-900">Time window</p>
+              <p className="mt-2 text-sm text-zinc-600">The current view uses the latest 30-day postings and weights fresh signals more heavily.</p>
+            </div>
+            <div className="rounded-xl bg-zinc-50 p-4">
+              <p className="text-sm font-medium text-zinc-900">How to read it</p>
+              <p className="mt-2 text-sm text-zinc-600">Higher market cap means bigger inferred annual demand; the score reflects both size and momentum.</p>
+            </div>
+          </div>
         </section>
 
         <section>

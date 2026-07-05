@@ -92,6 +92,10 @@ def _latest_snapshots(entity_type: str, limit: int = 50) -> list[dict]:
               s.velocity,
               s.posting_count,
               s.sources,
+              s.window_days,
+              s.methodology_version,
+              s.median_salary_usd,
+              s.average_salary_usd,
               s.computed_at
             FROM {table} e
             JOIN market_cap_snapshots s
@@ -152,6 +156,8 @@ async def get_market_cap(entity_type: str, slug: str) -> dict:
         "postingCount30d": int(row["posting_count"]),
         "methodologyVersion": row["methodology_version"],
         "sources": row["sources"] or [],
+        "medianSalaryUsd": float(row["median_salary_usd"]) if row["median_salary_usd"] else None,
+        "averageSalaryUsd": float(row["average_salary_usd"]) if row["average_salary_usd"] else None,
         "updatedAt": row["computed_at"].isoformat(),
     }
 

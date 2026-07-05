@@ -1,0 +1,22 @@
+{
+  "name": "demand-index",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@demand-index/web",
+    "dev:worker": "cd apps/worker && .venv\\Scripts\\python -m uvicorn demand_index.main:app --reload --port 8000",
+    "dev:mcp": "npm run dev --workspace=@demand-index/mcp-server",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:migrate": "node scripts/run-migrations.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "pg": "^8.14.1"
+  }
+}

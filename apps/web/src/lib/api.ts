@@ -22,6 +22,10 @@ export type EntityListItem = {
   velocity: number;
   posting_count: number;
   sources: string[];
+  window_days: number;
+  methodology_version: string;
+  median_salary_usd: number | null;
+  average_salary_usd: number | null;
   computed_at: string;
 };
 
@@ -41,6 +45,8 @@ export type MarketCapResponse = {
   postingCount30d: number;
   methodologyVersion: string;
   sources: string[];
+  medianSalaryUsd: number | null;
+  averageSalaryUsd: number | null;
   updatedAt: string;
 };
 
@@ -59,15 +65,27 @@ export type IngestionRunsResponse = {
   runs: IngestionRun[];
 };
 
-export function formatUsd(value: number): string {
+function toNumber(value: number | string | null | undefined): number {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : 0;
+  }
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+}
+
+export function formatUsd(value: number | string | null | undefined): string {
+  const numericValue = toNumber(value);
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    notation: value >= 1_000_000 ? "compact" : "standard",
+    notation: numericValue >= 1_000_000 ? "compact" : "standard",
     maximumFractionDigits: 1,
-  }).format(value);
+  }).format(numericValue);
 }
 
-export function formatScore(value: number): string {
-  return value.toFixed(2);
+export function formatScore(value: number | string | null | undefined): string {
+  return toNumber(value).toFixed(2);
 }
